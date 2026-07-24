@@ -32,6 +32,7 @@
     currentIndex = index;
     var lang = langs[index];
     var pdfPath = pdfBase + lang.code + '/dapar.pdf';
+    var pdfViewPath = pdfPath + '#toolbar=0&navpanes=0&scrollbar=0';
 
     tabs.forEach(function (tab, i) {
       tab.classList.toggle('active', i === index);
@@ -43,8 +44,8 @@
 
     pdfError.style.display = 'none';
     pdfViewer.style.display = '';
-    pdfObject.data = pdfPath;
-    pdfFrame.src = pdfPath;
+    pdfObject.data = pdfViewPath;
+    pdfFrame.src = pdfViewPath;
 
     downloadBtn.href = pdfPath;
     downloadBtn.download = 'dapar-' + lang.code + '.pdf';
