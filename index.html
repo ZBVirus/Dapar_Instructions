@@ -73,7 +73,9 @@
     </div>
 
     <div class="pdf-viewer" id="pdfViewer">
-      <img id="pdfImage" src="pdfs/he/dapar.webp" alt="DAPAR Briefing Document" class="pdf-image">
+      <object id="pdfObject" data="pdfs/he/dapar.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" class="pdf-embed">
+        <iframe id="pdfFrame" src="pdfs/he/dapar.pdf#toolbar=0&navpanes=0&scrollbar=0" class="pdf-embed" title="DAPAR Briefing Document"></iframe>
+      </object>
     </div>
 
     <div class="pdf-error" id="pdfError" style="display:none">

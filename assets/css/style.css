@@ -280,13 +280,13 @@ body {
 .pdf-viewer {
   flex: 1;
   display: flex;
-  justify-content: center;
 }
 
-.pdf-image {
-  max-width: 100%;
-  height: auto;
-  display: block;
+.pdf-embed {
+  width: 100%;
+  flex: 1;
+  min-height: 500px;
+  border: none;
 }
 
 .pdf-error {
