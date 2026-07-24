@@ -33,8 +33,6 @@
     var lang = langs[index];
     var pdfPath = pdfBase + lang.code + '/dapar.pdf';
 
-    document.documentElement.dir = lang.rtl ? 'rtl' : 'ltr';
-
     tabs.forEach(function (tab, i) {
       tab.classList.toggle('active', i === index);
       tab.setAttribute('aria-selected', i === index ? 'true' : 'false');

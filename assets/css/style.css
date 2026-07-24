@@ -279,29 +279,20 @@ body {
 
 .pdf-viewer {
   flex: 1;
-  background: var(--surface);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--elevation-1);
-  min-height: 500px;
+  display: flex;
 }
 
 .pdf-embed {
   width: 100%;
-  height: 100%;
+  flex: 1;
   min-height: 500px;
   border: none;
-  display: block;
 }
 
 .pdf-error {
   display: none;
   flex: 1;
   min-height: 200px;
-  background: var(--surface);
-  border: 2px dashed var(--outline);
-  border-radius: var(--radius);
   align-items: center;
   justify-content: center;
 }
@@ -408,22 +399,6 @@ body {
   flex-shrink: 0;
 }
 
-/* ── RTL Overrides ──────────────────────── */
-[dir="rtl"] .search-icon {
-  inset-inline-start: auto;
-  inset-inline-end: 12px;
-}
-
-[dir="rtl"] .search-input {
-  padding: 0 40px 0 16px;
-}
-
-[dir="rtl"] .app-subtitle {
-  padding-left: 0;
-  padding-inline-start: 10px;
-  border-inline-start: 1px solid rgba(255,255,255,0.3);
-}
-
 /* ── Responsive ─────────────────────────── */
 @media (max-width: 768px) {
   .app-bar {
@@ -461,10 +436,6 @@ body {
 
   .viewer-container {
     padding: 16px 8px;
-  }
-
-  .pdf-viewer {
-    min-height: 350px;
   }
 
   .pdf-embed {
