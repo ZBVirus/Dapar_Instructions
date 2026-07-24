@@ -15,8 +15,7 @@
   var pdfBase = 'pdfs/';
 
   var tabs = document.querySelectorAll('.lang-tab');
-  var pdfObject = document.getElementById('pdfObject');
-  var pdfFrame = document.getElementById('pdfFrame');
+  var pdfImage = document.getElementById('pdfImage');
   var pdfError = document.getElementById('pdfError');
   var pdfViewer = document.getElementById('pdfViewer');
   var currentLangLabel = document.getElementById('currentLangLabel');
@@ -32,7 +31,7 @@
     currentIndex = index;
     var lang = langs[index];
     var pdfPath = pdfBase + lang.code + '/dapar.pdf';
-    var pdfViewPath = pdfPath + '#toolbar=0&navpanes=0&scrollbar=0';
+    var imgPath = pdfBase + lang.code + '/dapar.webp';
 
     tabs.forEach(function (tab, i) {
       tab.classList.toggle('active', i === index);
@@ -44,8 +43,7 @@
 
     pdfError.style.display = 'none';
     pdfViewer.style.display = '';
-    pdfObject.data = pdfViewPath;
-    pdfFrame.src = pdfViewPath;
+    pdfImage.src = imgPath;
 
     downloadBtn.href = pdfPath;
     downloadBtn.download = 'dapar-' + lang.code + '.pdf';
@@ -59,11 +57,6 @@
     tab.addEventListener('click', function () {
       if (i !== currentIndex) switchLang(i);
     });
-  });
-
-  pdfObject.addEventListener('error', function () {
-    pdfError.style.display = 'flex';
-    pdfViewer.style.display = 'none';
   });
 
   copyLinkBtn.addEventListener('click', function () {
