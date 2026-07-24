@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAPAR Briefing Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+</head>
+<body>
+
+  <header class="app-bar">
+    <div class="app-bar-left">
+      <span class="logo-icon">&#x1F4CB;</span>
+      <h1 class="app-title">DAPAR</h1>
+      <span class="app-subtitle">Briefing Portal</span>
+    </div>
+    <div class="app-bar-right">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search languages..." autocomplete="off">
+      </div>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="lang-tabs-wrapper">
+    <div class="lang-tabs" id="langTabs" role="tablist" aria-label="Language selection">
+      <button class="lang-tab active" data-lang="he" data-name="עברית" role="tab" aria-selected="true">
+        <span class="tab-code">עב</span>
+        <span class="tab-name">עברית</span>
+      </button>
+      <button class="lang-tab" data-lang="en" data-name="English" role="tab" aria-selected="false">
+        <span class="tab-code">EN</span>
+        <span class="tab-name">English</span>
+      </button>
+      <button class="lang-tab" data-lang="ar" data-name="العربية" role="tab" aria-selected="false" data-rtl="true">
+        <span class="tab-code">عر</span>
+        <span class="tab-name">العربية</span>
+      </button>
+      <button class="lang-tab" data-lang="ru" data-name="Русский" role="tab" aria-selected="false">
+        <span class="tab-code">РУ</span>
+        <span class="tab-name">Русский</span>
+      </button>
+      <button class="lang-tab" data-lang="fr" data-name="Français" role="tab" aria-selected="false">
+        <span class="tab-code">FR</span>
+        <span class="tab-name">Français</span>
+      </button>
+      <button class="lang-tab" data-lang="es" data-name="Español" role="tab" aria-selected="false">
+        <span class="tab-code">ES</span>
+        <span class="tab-name">Español</span>
+      </button>
+      <button class="lang-tab" data-lang="am" data-name="አማርኛ" role="tab" aria-selected="false">
+        <span class="tab-code">አማ</span>
+        <span class="tab-name">አማርኛ</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="viewer-container">
+    <div class="viewer-header">
+      <h2 class="current-lang-label" id="currentLangLabel">עברית</h2>
+      <span class="badge" id="pageBadge">1 / 7</span>
+    </div>
+
+    <div class="pdf-viewer" id="pdfViewer">
+      <object id="pdfObject" data="pdfs/he/dapar.pdf" type="application/pdf" class="pdf-embed">
+        <iframe id="pdfFrame" src="pdfs/he/dapar.pdf" class="pdf-embed" title="DAPAR Briefing Document"></iframe>
+      </object>
+    </div>
+
+    <div class="pdf-error" id="pdfError" style="display:none">
+      <div class="error-content">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p>PDF preview unavailable. You can still download the file below.</p>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <a id="downloadBtn" href="pdfs/he/dapar.pdf" download class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download PDF
+      </a>
+      <button id="copyLinkBtn" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        Copy Link
+      </button>
+    </div>
+
+    <div class="toast" id="toast">Link copied!</div>
+  </main>
+
+  <footer class="app-footer">
+    <span>DAPAR Briefing Portal &mdash; All Languages</span>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
