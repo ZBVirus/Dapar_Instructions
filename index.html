@@ -73,7 +73,9 @@
     </div>
 
     <div class="pdf-viewer" id="pdfViewer">
-      <iframe id="pdfFrame" src="pdfs/he/dapar.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=0" class="pdf-embed" title="DAPAR Briefing Document"></iframe>
+      <object id="pdfObject" data="pdfs/he/dapar.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" class="pdf-embed">
+        <iframe id="pdfFrame" src="pdfs/he/dapar.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=0" class="pdf-embed" title="DAPAR Briefing Document"></iframe>
+      </object>
     </div>
 
     <div class="pdf-error" id="pdfError" style="display:none">

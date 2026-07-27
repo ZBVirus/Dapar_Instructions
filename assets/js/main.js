@@ -15,6 +15,7 @@
   var pdfBase = 'pdfs/';
 
   var tabs = document.querySelectorAll('.lang-tab');
+  var pdfObject = document.getElementById('pdfObject');
   var pdfFrame = document.getElementById('pdfFrame');
   var pdfError = document.getElementById('pdfError');
   var pdfViewer = document.getElementById('pdfViewer');
@@ -43,6 +44,7 @@
 
     pdfError.style.display = 'none';
     pdfViewer.style.display = '';
+    pdfObject.data = pdfViewPath;
     pdfFrame.src = pdfViewPath;
 
     downloadBtn.href = pdfPath;
@@ -57,6 +59,11 @@
     tab.addEventListener('click', function () {
       if (i !== currentIndex) switchLang(i);
     });
+  });
+
+  pdfObject.addEventListener('error', function () {
+    pdfError.style.display = 'flex';
+    pdfViewer.style.display = 'none';
   });
 
   copyLinkBtn.addEventListener('click', function () {
