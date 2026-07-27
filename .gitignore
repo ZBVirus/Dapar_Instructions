@@ -1,4 +1,124 @@
+# Dependencies
+node_modules/
+logs/
+pipenv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Package managers
+.npm
+.yarn
+.npmrc
+.yarnrc
+
+# Build artifacts
+/dist
+/build
+*.min.js
+*.min.css
+*.bundle.js
+*.map
+*.manifest
+*.chunk.js
+*.chunk.css
+*.css.map
+*.js.map
+*.ts.map
+*.d.ts
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS-specific files
 .DS_Store
 Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Logs and reports
+*.log
+*.logs
+
+# Testing and coverage
+.coverage
+.nyc_output
+*.lcov
+
+# Documentation
+.DOCUMENTATION*
+
+# System files
+/system
+/proc
+
+# Archive files
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+
+# Database files
+*.sqlite
+*.db
+*.sqlite3
+
+# Media files
+*.mp3
+*.mp4
+*.avi
+*.mov
+*.wav
+*.flac
+
+# Font files
+*.woff
+*.woff2
+*.ttf
+*.otf
+
+# GitHub Pages specific
+_site
+
+# Project specific
+pdfs/he/dapar.pdf
+pdfs/en/dapar.pdf
+pdfs/ar/dapar.pdf
+pdfs/ru/dapar.pdf
+pdfs/fr/dapar.pdf
+pdfs/es/dapar.pdf
+pdfs/am/dapar.pdf
+
+# Continuation sessions
+.omo/run-continuation/
+
+# Log files
+server.log
+
+# System temporary files
+/tmp
+var/
+
+.omo/
+*.log
+
