@@ -32,7 +32,7 @@
     currentIndex = index;
     var lang = langs[index];
     var pdfPath = pdfBase + lang.code + '/dapar.pdf';
-    var pdfViewPath = pdfPath + '#toolbar=0&navpanes=0&scrollbar=0';
+    var pdfViewPath = pdfPath + '#view=FitH&toolbar=0&navpanes=0&scrollbar=0';
 
     tabs.forEach(function (tab, i) {
       tab.classList.toggle('active', i === index);
@@ -68,16 +68,29 @@
 
   copyLinkBtn.addEventListener('click', function () {
     var lang = langs[currentIndex];
-    var url = new URL(window.location);
-    url.hash = lang.code;
-    var link = window.location.origin + window.location.pathname + 'pdfs/' + lang.code + '/dapar.pdf';
+    var link = new URL('pdfs/' + lang.code + '/dapar.pdf', window.location.href).href;
 
-    navigator.clipboard.writeText(link).then(function () {
-      showToast('Link copied!');
-    }).catch(function () {
-      showToast('Failed to copy');
-    });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () {
+        showToast('Link copied!');
+      }).catch(function () {
+        fallbackCopy(link);
+      });
+    } else {
+      fallbackCopy(link);
+    }
   });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Link copied!'); }
+    catch (_) { showToast('Failed to copy'); }
+    document.body.removeChild(ta);
+  }
 
   function showToast(msg) {
     if (toastTimer) clearTimeout(toastTimer);
